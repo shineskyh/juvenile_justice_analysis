@@ -1,0 +1,17 @@
+# Raw and processed data
+data/raw-data/
+data/processed-data/
+
+# API keys and credentials
+.env
+
+# Python cache files
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# macOS system files
+.DS_Store
+
+# Quarto temporary files
+.quarto/
