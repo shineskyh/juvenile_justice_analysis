@@ -1,12 +1,29 @@
 # Overview
 
-In this section, provide a high-level overview for technical staff, summarizing the key tasks and processes carried out here. Include the following elements:
+## Introduction and Motivation
 
-- **Goals**: Clearly define the purpose of the tasks or analysis being conducted.
-- **Motivation**: Explain the reasoning behind the work, such as solving a specific problem, improving a system, or optimizing performance.
-- **Objectives**: Outline the specific outcomes you aim to achieve, whether it's implementing a solution, analyzing data, or building a model.
+In order to understand what happens in terms of juvenile crime and how the juvenile justice system responds, one needs access to good quality data from various sources. The outcome of the juvenile justice process varies based on region, demographics, socio-economic status etc.
 
-This overview should give technical staff a clear understanding of the context and importance of the work, while guiding them on what to focus on in the details that follow.
+This section looks at putting together publically available data relating to juvenile arrests, placements, demographics and socio-economic conditions throughout the US. This forms the basis for the next stages i.e. data cleaning, EDA, unsupervised and supervised learning.
 
 
+## Goals
 
+The main objective of the data collection process is to create a comprehensive tabular dataset which can then be used to look at issues surrounding juvenile crime and punishment in the US.
+
+For this project, the researcher will use publically available government data (Office of Juvenile Justice and Delinquency Prevention-OJJDP; Federal Bureau of Investigation-FBI; US Census Bureau).
+
+
+## Objectives
+
+The specific goals of this section are to:
+
+- Gather up historical US juvenile arrest stats
+- Get some info on juvenile residential placements to look at differences in response by the justice system.
+- Get some demographics to see if there are any differences in outcomes.
+- Use the US Census Bureau API to get some socio-economic info.
+- Have consistent geo-temporal id’s for integration of all the above.
+- Determine what could be potential target variables (regression, binary classification, multiclass).
+- Keep the original data sets (to keep things clear).
+
+The time period of interest is 2011-2023 (depending upon the availability of the data).
