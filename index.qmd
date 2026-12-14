@@ -1,0 +1,32 @@
+---
+title: "Crime and Punishment: A Data-Driven Exploration of Juvenile Justice in America"
+subtitle: "Understanding juvenile crime, disparities, and justice system responses through data science"
+author: "Shine Chang"
+toc: true
+---
+
+## About Me
+My name is Shine Chang, and I am a gradute student at Georgetown University studying Data Science and Analytics. I previously studied Data Science for Justice, Law, and Criminolgy at American Univeristy, with a minor in Public Health. I am passionate about using data science to address social justice issues, particularly in the realm of juvenile justice. My academic interests focus on the intersection of my data science, criminal justice, public policy, and social inequality.My research focuses on understanding the factors that contribute to juvenile crime, the disparities that exist within the justice system, and how data-driven approaches can inform policy and practice.
+
+
+## Introduction
+Juvenile crime is still an issue within the U.S. criminal justice system in relation to public safety, rehabilitation, punishment, etc. The Juvenile Justice System differs from the Adult Criminal Justice System in that there is more emphasis placed on rehabilitation due to the age of the individual involved. There could possibly be some discrepancies based upon socio-economic status, geographical location and what the particular Juvenile Justice System does.
+
+The goal of this project is to look at Juvenile Crime and Punishment from a data-driven perspective by using publicly available government data sets. Historical trends in juvenile arrests, type of offenses, demographics and the response by the justice system will be analyzed using exploratory data analysis, statistical and machine learning methods to determine what factors have an influence on the outcome.
+
+
+## Motivation
+My interest in this area comes from my academic background in Criminology and Data Science. In order to understand Juvenile Crime one needs to look at more than just arrests but at the bigger picture of what influences young people’s experiences within the criminal justice system. I would like to show how Data Science can play a role in gaining a better understanding of Juvenile Justice issues and aid in the debate around Punishment, Rehabilitation and Prevention.
+
+
+## Research Questions 
+1. How have juvenile arrest rates changed over time in the US?
+2. What are the offense categories that make up the largest percentage of juvenile arrests and how have those changed?
+3. How do juvenile justice outcomes differ by various demographics?
+4. Is there a relationship between socio-economic status and either juvenile arrest or placement rates?
+5. Can unsupervised learning techniques find groupings of states that are similar in their juvenile justice profile?
+6. How well do different supervised learning algorithms predict the aggregate state level juvenile residential placement rate?
+
+
+## Project Objective
+The goal of this project is to use data visualization, exploration, unsupervised and supervised learning to look at issues around youth crime and the justice system. The results will be presented via an easy to read website along with clear reproducible code.
