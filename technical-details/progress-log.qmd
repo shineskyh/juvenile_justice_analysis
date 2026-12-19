@@ -1,47 +1,227 @@
 ---
 title: "Progress log"
+toc: true
+toc-depth: 2
 ---
 
-Use this page to track your progress and keep a log of your contributions to the project, please update this each time you work on your project, it is generally a good habit to adopt.
 
-If you are working as a team, at the end, you can duplicate the project and add it to your individual portfolio websites. If you do, you **MUST** retain attribution to your teammates. Removing attribution would constitute plagiarism.
+## Project Overview
 
-## To-do
+**Project:** Crime and Punishment: A Data-Driven Exploration of Juvenile Justice in America
 
-* [ ] Explore possible topics by brainstorming with GPT 
-* [ ] write a technical methods sections for K-means
-* [ ] write a technical methods sections for PCA
+**Project Member:** Shine Chang
 
-... etc 
+**Institution:** Georgetown University
 
-## Member-1:
+**Course:** DSAN 5000
 
-Provide their name, a link to their "About Me" page.
+[About Me](../index.qmd)
 
-Also, describe a log of their project roles.
+[GitHub Repository](https://github.com/shineskyh/juvenile_justice_analysis)
 
-**Weekly project contribution log:**
+This was an individual project for which I formulated the research questions, collected and analyzed the data, used machine learning to produce models, developed the website and generated explanations. Generative AI was used to assist in the troubleshooting and code corrections, developing and refining workflows and in expanding documentation. For additional details please see the LLM Usage Log.
 
 
-**T: 10-15-2024** 
+## Project To-Do List
 
-* [x] Coordinate with team member to set up weekly meeting time 
+* [x] Brainstorm potential research topics
+* [x] Establish research questions and project objectives
+* [x] Conduct a literature review
+* [x] Identify publicly available government datasets
+* [x] Collect national juvenile arrest data
+* [x] Collect jurisdiction-level residential placement data
+* [x] Collect socioeconomic data through the Census API
+* [x] Collect juvenile demographic data through the Census API
+* [x] Clean and validate all datasets
+* [x] Perform feature engineering
+* [x] Integrate jurisdiction-level datasets
+* [x] Conduct exploratory data analysis
+* [x] Perform correlation and multicollinearity analysis
+* [x] Implement Principal Component Analysis (PCA)
+* [x] Implement t-SNE
+* [x] Implement K-means clustering
+* [x] Evaluate clustering performance and stability
+* [x] Develop regression models
+* [x] Develop binary classification models
+* [x] Develop multiclass classification models
+* [x] Perform hyperparameter optimization
+* [x] Evaluate selected models using independent testing data
+* [x] Discuss ethical considerations and research limitations
+* [x] Write the final project report
+* [x] Export final report visualizations
+* [x] Update the project landing page
+* [x] Complete the project progress log
+* [ ] Complete the LLM usage log
+* [ ] Render and verify the complete Quarto website
+* [ ] Deploy the website to Georgetown Domains
+* [ ] Verify the final GitHub repository
+* [ ] Prepare final submission files
 
 
-**M: 10-14-2024** 
+## Individual Project Contributions
 
-* [x] Do a first draft of the project landing page 
+### Shine Chang
+
+I was the only researcher on this project, hence, I did everything from start to finish. The major tasks I undertook were as follows: * Designing the research and conducting a literature review.
+
+* Scraping government website data and calling government APIs. 
+* Cleaning, validating and formatting raw data. 
+* Performing exploratory analysis and visualizing the data. 
+* Implementation of unsupervised and supervised machine learning algorithms.
+* Interpreting the output of the machine learning algorithms. 
+* Evaluating limitations and ethics of this study. 
+* Documenting the technical side of this study. 
+* Creating the Quarto website. 
+* Management of the Github repository for this project.
 
 
-## Member-2
+## Project Contribution Log
 
-Provide their name, a link to their "About Me" page.
-
-Also, describe a log of their project roles.
-
-**Weekly project contribution log:**
+The entries below describe the key stages of the project’s development. They have been recorded retrospectively by research activity, not by day to day project activity.
 
 
-**W: 10-16-2024** 
+### Phase 1: Research Planning and Literature Review
 
-* [x] Attend first group meeting
+* [x] List ideas for potential research projects at the intersection of criminal justice and data science.
+* [x] Chose juvenile justice as focus area for research.
+* [x] Defined research questions and objectives.
+* [x] Researched academic literature for juvenile justice and recidivism, and algorithms used in justice systems.
+* [x] Found some prospective sources of public records.
+* [x] Created landing page for the project.
+* [x] Set up GitHub and Quarto.
+
+
+### Phase 2: Data Collection
+
+* [x] Downloaded the historical juvenile arrest rates from the Office of Juvenile Justice and Delinquency Prevention.
+* [x] Downloaded juvenile residential placement rates from seven study years between 2011 and 2023.
+* [x] Created access to the U.S. Census Bureau API.
+* [x] Downloaded socioeconomic data from the American Community Survey.
+* [x] Downloaded data on juvenile demographics and poverty.
+* [x] Verified consistency of demographic variables over the study period.
+* [x] Set up and cleaned original data files to identify the source of each variable.
+* [x] Looked into obtaining further arrest data from the FBI and concluded it was too difficult to process within the constraints of this project.
+
+
+### Phase 3: Data Cleaning and Feature Engineering
+
+* [x] Handled missing data, duplicates, and incongruent data types.
+* [x] Created uniform column names and spatial fields.
+* [x] Preserved residential placement imputation flags on the input files.
+* [x] Reformatted historical arrest data into a long structure.
+* [x] Explored potential reasons for gaps in historical arrest data.
+* [x] Created poverty and unemployment measures.
+* [x] Created variables describing youth’s demographic characteristics and poverty status.
+* [x] Investigated potential statistical outliers.
+* [x] Linked the data sets describing youth’s residential placement, poverty status and other demographics.
+* [x] Verified final merged data set of 357 records (each being a jurisdiction for a particular year).
+* [x] Wrote out preprocessed data sets with description of decisions made during data preparation.
+
+
+### Phase 4: Exploratory Data Analysis
+
+* [x] Explored historic trends in national juvenile arrests.
+* [x] Explored trends in different types of juvenile crime.
+* [x] Analyzed national trends in arrests across various demographic categories.
+* [x] Analyzed trends in juvenile placement from 2011 to 2023.
+* [x] Represented national juvenile placement rates on a map.
+* [x] Looked for any possible link between socioeconomic status of a youth and juvenile placement.
+* [x] Described youth demographic changes over time.
+* [x] Generated Pearson and Spearman correlation coefficients.
+* [x] Assessed degree of collinearity with variance inflation factors.
+* [x] Shared exploratory results and noted limitations.
+
+
+### Phase 5: Unsupervised Learning
+
+* [x] Chose socioeconomic and demographic variables for clustering.
+* [x] Standardized numerical predictors.
+* [x] Implemented Principal Component Analysis.
+* [x] Decided to keep seven principal components based on explained variance.
+* [x] Employed t-SNE for nonlinear dimensionality reduction.
+* [x] Measured performance of dimensionality reduction using neighborhood preservation.
+* [x] Evaluated other K-means clustering set ups.
+* [x] Analyzed cluster solutions based on silhouette, Davies-Bouldin, and Calinski-Harabasz values.
+* [x] Selected the seven-cluster solution with the K-means algorithm.
+* [x] Determined potential impact of specific geographical areas on the results.
+* [x] Analyzed characteristics of different socioeconomic and demographic clusters.
+* [x] Assessed rates of residential placement across different clusters.
+* [x] Investigated cluster stability over time.
+* [x] Exported the results and visualizations of unsupervised learning.
+
+
+### Phase 6: Supervised Learning
+
+* [x] Created datasets for training, validation and testing.
+* [x] Created target variables for continuous, binary and multi-class tasks.
+* [x] Performed training feature selection and analyzed multi-collinearity.
+* [x] Compared alternative feature configurations.
+* [x] Evaluated models with and without race and ethnicity fields.
+* [x] Created baseline models for regression and classification.
+* [x] Used linear and regularized linear regression.
+* [x] Used regression models based on decision trees, random forests and gradient boosting, as well as support vector regression.
+* [x] Used various classification algorithms for binary and multi-class tasks.
+* [x] Selected best model based on validation dataset using hyper-parameter tuning with training dataset.
+* [x] Selected the final models using validation dataset.
+* [x] Evaluated selected models on independent test dataset for year 2023.
+* [x] Created confusion matrixes to identify classification issues in individual classes.
+* [x] Studied limitations of the models as well as ways to deal with imbalances in the data and future prediction.
+* [x] Exported final model results.
+
+
+### Phase 7: Final Report and Website Development
+
+* [x] I combined exploratory data analysis and machine learning findings.
+* [x] I wrote the final report on the findings.
+* [x] I reported any differences based on geography and socioeconomic status of participants.
+* [x] I described both supervised and unsupervised results.
+* [x] I described the limitations of the research as well as ethical considerations of the study.
+* [x] I described possible effects of this research on juvenile justice research and policies.
+* [x] I retrieved and exported seven project visualizations.
+* [x] I added these visualizations to the final report.
+* [x] I updated the research landing page with the results of the research.
+* [x] I revised the research questions to represent the actual research analysis done.
+* [x] I checked for mistakes in my bibliography and fixed them.
+* [x] Investigated Quarto rendering issues.
+* [x] I created the project progress log.
+
+
+### Phase 8: Final Revisions and Submission Preparation
+
+* [ ] Finish writing LLM usage documentation.
+* [ ] Check website links and navigation.
+* [ ] Verify that visualizations appear.
+* [ ] Check that GitHub repository is complete.
+* [ ] Build the website in Quarto.
+* [ ] Host the website on Georgetown Domains.
+* [ ] Create the PDF containing the entire project.
+* [ ] Create a ZIP file of the website.
+* [ ] Create a ZIP file of the source code without data.
+* [ ] Double check all of the above items before turning in.
+
+
+## Challenges and Resolutions
+
+| Challenge | Resolution |
+|---|---|
+| Historical data files structured differently | Applied consistent formatting to column headers and types as well as geographic locations. |
+| No national arrest data available | Left blanks as missing as opposed to zero. |
+| Census API limit on variable requests | Batch processed requests for demographic variables. |
+| Large, cumbersome FBI data files | Eliminated extraneous files from analysis and restricted analysis to 4 vetted federal databases. |
+| Multicollinearity in demographic variables | Removed linearly dependent variables and evaluated models with regularization. |
+| Variables measured in different units of measure | Standardized numeric variables. |
+| Unequal cluster sizes | Evaluated models on multiple criteria and conducted sensitivity analysis. |
+| Change in data distribution over time | Partitioned the data into chronological training, validation and test sets. |
+| Data sets being predicted on, containing primarily true/false conditions on a variable, with the ‘false’ conditions far outnumbering ‘true’ conditions | Reported macro F1 score as well as accuracy and precision of each class. |
+| Weak generalization ability of regression model | Clearly explained the limits of testing independent variables. |
+| Quarto rendering bugs | Checked for invalid code in the notebook and in bibliography. |
+| Finding report visualizations | Extracted Plotly visualizations from Jupyter notebook output. |
+
+
+## Reflection
+
+This project allowed me to apply some of the methods used in data science to criminal justice, an area of interest both professionally and academically. On this project I gained experience using APIs to access government data, combining data sets, setting up automatic data pre-processing steps and using machine learning models to analyze the data.
+
+I realized prediction accuracy of the models built in this project cannot be relied upon to make policy recommendations. Interpretations of models applied to the juvenile justice data are further complicated by changing trends over time, extreme differences in class distribution of variables, demographic variables and other data quality issues of government reports.
+
+Additionally, while carrying out this project, I realized the need to ensure transparency and reproducibility when interpreting machine learning models used on sensitive social science problems. I have come to appreciate predictive models have some value in identifying patterns of behavior across jurisdictions, as opposed to trying to predict the behavior of an individual.
