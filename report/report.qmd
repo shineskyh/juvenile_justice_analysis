@@ -1,74 +1,355 @@
-# Final Report
-
-**Audio instructions:** 
-
-If you want, you can listen to the instructions:
-
-<audio controls><source src="../audio/report-page.mp3" type="audio/mpeg"></audio>
-
-<sup> **Source**: Text-to-speech conversion done with Amazon Polly on AWS </sup>
-
-`Note`: These audio instructions should not be included in your final submission or repository, once you are done wiht them, please delete the files and remove them from the website. 
+---
+title: "Crime and Punishment"
+subtitle: "A Data-Driven Exploration of Juvenile Justice in America"
+author: "Shine Chang"
+toc: true
+toc-depth: 2
+number-sections: false
+bibliography: ../assets/references.bib
+---
 
 
-This report is designed for a **non-technical audience** (e.g., the general public, executives, marketing teams, or clients), focusing on **high-level insights**, **actionable results**, and **visualizations** to convey the impact without requiring technical knowledge. The goal is to highlight how a model affects business strategy or revenue without diving into complex methods.
+## Introduction
 
-## Guidelines for Creating a Good Narrative
+The United States has seen decreases in juvenile arrests and residential placement in recent decades. Though some progress has been made across the country as a whole, it doesn’t mean the treatment of young people involved in the juvenile justice system is uniform across the country. Many factors such as local economies and demographic make up of various regions, as well as distinct juvenile justice policies shape the various ways in which young people are treated across jurisdictions.
 
-- **Clear Purpose**: Define the core message or objective early on.
-- **Know Your Audience**: Adjust language, tone, and detail based on the audience’s understanding.
-- **Strong Opening**: Start with a hook that sets context and stakes.
-- **Logical Flow**: Structure with a clear beginning, middle, and end.
-- **Key Insights**: Highlight the most important points; avoid unnecessary details or jargon.
-- **Data Support**: Use data to enhance the narrative without overwhelming.
-- **Visuals**: Incorporate charts to simplify ideas and engage the audience.
-- **Actionable Takeaways**: Conclude with recommendations or next steps.
-- **Authenticity**: Use storytelling to make the content engaging and relatable.
-- **Revise**: Edit for clarity and impact, removing unnecessary content.
-  
-## Report Content
+Juvenile justice is complex; it includes rehabilitation, protection of community members, opportunities given to juveniles to better themselves, and social fairness. What the juvenile justice system does to a young person can have a great and lasting effect on that person’s education and employment opportunities and can determine that person’s quality of health and subsequent involvement in the juvenile justice system.
 
-These are just examples, you can use any structure that is suitable for your project.
+Other studies have demonstrated the negative effects of juvenile confinement and stressed the need to understand other variables in juvenile crime [@aizer2015; @javdani2019].
 
-### Case-1: Academic-Oriented Projects
+Using public government data and machine learning, this study looks to find more of these patterns across the nation. I don’t attempt to determine the fate of any single individual in my analysis. Rather, I explore variations in treatment across jurisdiction so that we can implement smarter policies based on these differences.
 
-- **Introduction**: Provide an accessible overview and explain the motivation and importance of the research.
-   *Example*: "This study explores how climate change affects local ecosystems, vital for wildlife conservation."
-- **Objective**: Clearly define the research goal and relate it to real-world challenges.
-   *Example*: "We aim to analyze the effects of air pollution on public health in urban areas."
-- **Key Findings**: Present insights without technical terms, focusing on the impact.
-   *Example*: "Air pollution increases the risk of respiratory diseases by 20%."
-- **Methodology Overview**: Briefly explain relevant methods.
-   *Example*: "We analyzed air quality data from 50 cities and surveyed 10,000 residents."
-- **Visualizations**: Use simple graphs and infographics to convey findings.
-   *Example*: A map showing pollution levels and a bar chart of health risks.
-- **Societal Implications**: Highlight the broader impact.
-   *Example*: "This study highlights the need for better air quality policies."
-- **Call to Action**: Offer recommendations based on findings.
-   *Example*: "We recommend city planners invest in green spaces."
-- **Conclusion**: Recap the main findings and societal impact.
-   *Example*: "Understanding pollution's health impacts will help create healthier cities."
 
-### Case-2: Business-Oriented Projects
+## Research Objectives
 
-- **Executive Summary**: Summarize key findings and their relevance to business goals.
-   *Example*: "This report predicts customer churn and offers strategies to reduce churn by 15%."
-- **Objective**: Define the problem or question addressed.
-   *Example*: "This project aims to identify the drivers of customer churn."
-- **Key Insights**: Present the most important, actionable insights.
-   *Example*: "Customers who interact with support twice within 30 days are 25% less likely to churn."
-- **Visualizations**: Use clear graphs to convey key insights.
-   *Example*: A bar chart showing churn likelihood based on engagement.
-- **Business Implications**: Explain how findings impact business outcomes and offer specific recommendations.
-   *Example*: "Focus retention efforts on low-engagement customers."
-- **Recommendations**: Provide clear, actionable steps with projections.
-   *Example*: "Implement an automated retention campaign, reducing churn by 10%."
-- **Conclusion**: Summarize findings and suggest next steps.
-   *Example*: "Addressing churn drivers can reduce loss and improve profitability."
-- **Appendix** (Optional): Additional charts or explanations for further insights.
+This project seeks to answer four central questions:
 
-## Final Tips
+- What changes have there been to juvenile arrest rates and rate of residential placement in the U.S.?
+- How do socio-economic and other factors explain variations in use of juvenile residential placement across the nation?
+- Can we cluster jurisdictions with comparable socio-economic and other profiles into categories?
+- How well can machine learning models be trained to accurately identify the rate of residential placement, and other categories of placement?
 
-- **Simplicity**: Avoid jargon; focus on business-relevant insights.
-- **Visual Focus**: Prioritize charts and graphs over dense text.
-- **Emphasize Impact**: Always link data insights to business outcomes.
+This is a comprehensive study of changes in juvenile justice over the years, with potential limitations of data collection in each state.
+
+
+## Executive Summary
+
+Analysis reveals many things about juvenile justice in America.
+
+- National arrest rates of juveniles dropped **82.6% between 1996 and 2024**.
+- Between **2011 and 2023** average rates of juvenile residential placement at the jurisdiction level dropped **52.8%**.
+- Residential placement increased **16.7% between 2021 and 2023**, demonstrating that overall decreases in residential placement of juveniles are not uniform over the long run.
+- Correlations, not causation, was observed between certain residential placements of juveniles and some socio-demographic factors.
+- Using machine learning seven profiles of jurisdictions were defined.
+- Models used in classification were found to be better for prediction, but models predicting rate of placement on a continuous scale were found to be inaccurate when applied to more recent years of data.
+
+Results indicate progress on a national level, but also the continuous differences between individual jurisdictions.
+
+
+## Understanding the Data
+
+For this project I compiled four datasets from the Office of Juvenile Justice and Delinquency Prevention as well as the U.S. Census Bureau.
+
+| Data Source | Coverage | Purpose |
+|---|---|---|
+| National Juvenile Arrest Rates | 1980–2024 | Examine historical arrest trends and demographic differences |
+| Census of Juveniles in Residential Placement | 2011–2023 | Examine jurisdiction-level residential placement |
+| American Community Survey: Socioeconomic Data | 2011–2023 | Examine income, poverty, and employment conditions |
+| American Community Survey: Demographic Data | 2011–2023 | Examine youth population characteristics |
+
+The national arrest data were obtained from the National Center for Juvenile Justice [@ncjj2026]. Data on juveniles in residential placement were obtained from the Census of Juveniles in Residential Placement [@puzzanchera2025]. Socioeconomic and demographic indicators were collected using the American Community Survey API of the US Census Bureau [@censusacs2026].
+
+This combined, jurisdiction level dataset consists of **357 observations spanning 50 states and Washington D.C.**, and encompasses 7 years between 2011 and 2023.
+
+Since national arrest data is not available at the jurisdiction level, it was analyzed separately.
+
+More on data collection, data preparation and cleaning can be found in the [Data Collection](../technical-details/data-collection/main.ipynb) and [Data Cleaning](../technical-details/data-cleaning/main.ipynb) sections.
+
+
+## The Changing Landscape of Juvenile Justice
+
+### Juvenile Arrests Have Declined Substantially
+
+The long term drop in juvenile arrest rates in the US is very positive news.
+
+The US had 8,476 juvenile arrests per 100,000 youth in 1996 for all crimes. By the year 2024, the US was experiencing an arrest rate of approximately 1,472 per 100,000 youth. This is an 82.6% reduction in juvenile arrest rates.
+
+
+This is a major drop in the numbers of youths reported to have contact with the law. Arrest numbers do not represent the rate of youth crimes committed. Decreases in youth arrests can be attributed to several factors such as differences in what and how police officers report various offenses, police practices in dealing with offenses, the availability of diversion programs, as well as changes in statutes and other crime related policies.
+
+No data is currently available on national youth arrest rates for 2021. Due to differences in the definition of crimes and the reporting of those crimes comparison to past data is not possible.
+
+
+### Residential Placement Has Also Declined
+
+There has been a similar long term drop in juvenile residential placement as well.
+
+This refers to the practice of placing youths in residential facilities due to their involvement with the juvenile justice system. The figures reported are the numbers of youths in the residential facilities on the date the information was compiled as opposed to the total numbers of youths placed in residential facilities over the course of the year.
+
+The average placement rate for the states fell from 201.8 per 100,000 youths in 2011 to 95.2 in 2023.
+
+![Changes in average jurisdiction-level juvenile residential placement rates, 2011–2023.](figures/residential_placement_trend.png){width=100%}
+
+This is a decline of around 52.8%.
+
+The residential placements increased from 81.6 per 100,000 youth in 2021 to 95.2 per 100,000 in 2023 which was an increase of 16.7%.
+
+This indicates a need to continue to monitor placements, though the historic trend has been a decrease. It is not possible to know if this is a temporary change or a longer trend, therefore further research is required.
+
+
+### Geography Matters
+
+National trends can conceal substantial differences between individual jurisdictions.
+
+There are jurisdictions with low residential placement rates, and jurisdictions with high rates. This suggests that the average nationwide rates of juvenile justice outcome measures cannot be completely relied upon.
+
+![Geographic distribution of juvenile residential placement rates across the United States.](figures/placement_map.png){width=100%}
+
+States use various types of juvenile diversion and community service programs. State laws and policies vary, court practices vary and there can be great socioeconomic differences across the country.
+
+Thus, when analyzing juvenile justice systems and implementing policy changes local factors should be taken into consideration.
+
+
+## The Role of Socioeconomic Conditions
+
+Young people’s community resources can differ greatly in terms of family and social support, access to education and jobs, and family financial stability.
+
+Various metrics of economic and social hardship were explored in the analysis, including family income and poverty, both overall and for youth, as well as community unemployment.
+
+Across the dataset of jurisdictions median income of households was associated with lower rates of young people in residential placements. Both poverty and unemployment rates had the opposite association.
+
+| Socioeconomic Indicator | Pearson Correlation |
+|---|---:|
+| Median Household Income | -0.38 |
+| Unemployment Rate | 0.31 |
+| Youth Poverty Rate | 0.29 |
+| Overall Poverty Rate | 0.28 |
+
+These results may point to an increased rate of residential placement of juveniles in jurisdictions experiencing greater economic challenges.
+
+Still, the status of the local economy is but one determinant of how cases involving juveniles are decided. Other variables might include public policy, the types of services available in the community, the historical record of the community, and standard practices of various agencies.
+
+These results indicate that it may be worthwhile to explore how various youth, educational, and community programs can aid in ameliorating the conditions that result in involvement with the justice system.
+
+
+## Demographic Differences and Social Equity
+
+When evaluating juvenile justice it is important to analyze the demographics of each community.
+
+The demographic analysis evaluated age, sex, race, ethnicity, and poverty rate of the youth population.
+
+Various demographic features showed associations with rates of residential placement. These, however, differed in magnitude and direction depending on the feature and the reporting year.
+
+These findings are for communities as a whole and can not be used to conclude that people of a particular age, race or socio economic status are likely to be involved with the justice system.
+
+There are structural, geographic and historical factors which shape communities and can be captured by demographics.
+
+Bias in the use of machine learning in juvenile justice has been the focus of prior literature [@tolan2019; @travaini2022].
+
+This project will examine demographics on a population level in order to test the sensitivity of the model as opposed to individual level risk.
+
+
+## Identifying Similar Jurisdictions
+
+### Seven Distinct Jurisdiction Profiles
+
+Jurisdictions far apart geographically can have similar socio-economic environments.
+
+To determine these similarities we used unsupervised machine learning to cluster the jurisdiction-year observations using their socio-economic and demographic variables.
+
+The analysis identified seven distinct clusters.
+
+![Seven jurisdiction-level socioeconomic and demographic profiles identified through K-means clustering.](figures/kmeans_clusters.png){width=100%}
+
+Observations belonging to each cluster can be considered to have similar characteristics to some extent. Residential placement rates was intentionally left out of the variables used to determine clusters to facilitate subsequent separate analysis on outcomes of interest.
+
+The resulting groups demonstrated substantial differences in average residential placement rates.
+
+| Cluster | Observations | Average Placement Rate |
+|---|---:|---:|
+| Cluster 0 | 7 | 337.3 |
+| Cluster 1 | 107 | 136.8 |
+| Cluster 2 | 7 | 45.1 |
+| Cluster 3 | 35 | 136.8 |
+| Cluster 4 | 36 | 180.8 |
+| Cluster 5 | 78 | 86.8 |
+| Cluster 6 | 87 | 161.0 |
+
+![Average juvenile residential placement rates across the seven identified jurisdiction profiles.](figures/cluster_placement_rates.png){width=100%}
+
+The highest average rate of residential placement was found in Cluster 0 (District of Columbia). The lowest rate was found in Cluster 2 (Hawaii). The other clusters contain examples of residential placement from more than one jurisdiction.
+
+### Stability and Change
+
+Around 90.8% of successive jurisdiction-level reporting intervals stayed in the same cluster with 9.2% of reporting intervals moving into another cluster.
+
+Based on this, it seems socioeconomic and demographic profiles remained fairly steady over the study period, although a few changed more substantially.
+
+Profiles created through clustering should be viewed as preliminary classifications, since separation between the clusters was only moderate and some clusters contained only one jurisdiction.
+
+To find more information, please see the section on [Unsupervised Learning](../technical-details/unsupervised-learning/main.ipynb).
+
+
+## Can Machine Learning Predict Residential Placement?
+
+Using machine learning we assessed the value of socio-economic and demographic characteristics in determining juvenile residential placement.
+
+Three predictive tasks were developed:
+
+- Regression: Estimate juvenile residential placement rate.
+- Binary Classification: Estimate juvenile residential placement rate as high or low.
+- Multiclass Classification: Estimate juvenile residential placement rate as high, moderate or low.
+
+We trained the models using data from 2011 to 2019. Evaluated the models with 2021 data, and tested with 2023 data.
+
+We compared three models with different types of variables: all selected variables, all variables except race and ethnicity, and finally only the variables related to socio-economic status.
+
+
+### Predicting Residential Placement Rates
+
+Using eight predictors other than race and ethnicity, a final ridge regression model was constructed.
+
+The model showed an average prediction error of 66.0 placements per 100,000 youth, on the 2023 test data.
+
+The negative R-squared of -1.128, indicates that the model performed worse than predicting the average placement rate in the test data.
+
+![Actual versus predicted juvenile residential placement rates using Ridge Regression on the 2023 testing dataset.](figures/regression_predictions.png){width=100%}
+
+Additionally, 11 of the placement rates predicted by the model were negative. Realistically, placement rates can never be negative.
+
+The model shows that predicting exact residential placement rates can be very difficult. Relationships between various socioeconomic variables and the rate of residential placement vary over time.
+
+This model is unable to forecast more recent placement rates even though it was able to model earlier trends. This is a common limitation with most types of machine learning algorithms.
+
+
+### Identifying High and Low Placement Jurisdictions
+
+The classification of low and high residential placement was achieved using a historical training threshold of 152 placements per 100,000 youth. Gradient Boosting was the classification model used.
+
+| Evaluation Metric | Gradient Boosting | Majority Baseline |
+|---|---:|---:|
+| Accuracy | 94.1% | 90.2% |
+| Balanced Accuracy | 70.0% | 50.0% |
+| Macro F1-Score | 0.770 | 0.474 |
+| High Placement Recall | 40.0% | 0.0% |
+| ROC-AUC | 0.926 | 0.500 |
+
+![Final binary classification performance using Gradient Boosting on the 2023 testing dataset.](figures/binary_confusion_matrix.png){width=90%}
+
+The model accurately classified 48 of the 51 jurisdictions in the test set.
+
+Of the five high placement jurisdictions, the model got only two right. The other three it classified as low placement.
+
+While the model outperforms the majority class baseline, it performs poorly at classifying high placement jurisdictions. This is why looking at accuracy alone is insufficient to judge the model.
+
+
+### Distinguishing Three Placement Categories
+
+A multi-class classification model separated youth into three groups based on residential placement using historical training thresholds of about 123.3 and 178 placements per 100,000 youth.
+
+As with previous models, Gradient Boosting was used as the final model.
+
+The final model yielded:
+
+- **Overall accuracy of 82.4%**
+- **Balanced accuracy of 75.2%**
+- **A Macro F1-score of 0.763**
+
+![Final multiclass classification performance across low, moderate, and high placement categories in 2023.](figures/multiclass_confusion_matrix.png){width=90%}
+
+The model identified 36 out of 39 low placement jurisdictions. It identified 3 out of 9 moderate placement jurisdictions, and it identified all 3 high placement jurisdictions.
+
+The jurisdictions in the moderate placement category were the hardest to predict. It is possible that jurisdictions on the boundary between placement categories contain characteristics similar to those of its neighbor category.
+
+Even though all high placement jurisdictions were correctly predicted, there were only 3 in the test dataset. Thus, it shouldn't be interpreted that the model is perfect.
+
+
+### What the Models Tell Us
+
+The classification models were better suited to practical application than the continuous regression model used in this study.
+
+Use of broad placement categories is perhaps easier to analyze and interpret than creating more precise models to predict the rate of children in out-of-home care.
+
+Regardless, the classification models will need to be evaluated regularly to assess accuracy over time as placement distributions change. At present, the models should be utilized for exploratory purposes, rather than to make actual decisions.
+
+For more information on development, evaluation and validation of the models see the [Supervised Learning](../technical-details/supervised-learning/main.ipynb) section.
+
+
+## Societal and Policy Implications
+
+The results of this study have multiple implications for juvenile justice research and public policy.
+
+### Invest in Community-Based Prevention
+
+Economic disadvantage was related to youth being placed in out-of-home facilities, which emphasizes the need for community prevention strategies.
+
+Some possible options to target risk factors associated with youth being involved with the justice system include educational support programs, youth employment, mental health services, family assistance, and diversion programs.
+
+While this study did not evaluate the effectiveness of these programs, they represent areas that are worthy of further policy examination.
+
+
+### Recognize Geographic Differences
+
+With such extensive variation among jurisdictions, one nationwide approach is not likely to be effective.
+
+To maximize effectiveness, policymakers should take into account community resources, characteristics of the population, justice policies and practices of relevant institutions.
+
+In addition, jurisdictions with similar socioeconomic profiles can learn from and assess similar policy approaches.
+
+
+### Promote Responsible Data Use
+
+Machine learning has the potential to aid researchers in identifying hard to observe trends.
+
+Just because a model makes good predictions doesn’t mean it’s appropriate, reliable or fair to use to make real life decisions.
+
+Models containing demographic variables have the potential to further historical inequalities. Variables which model demographic characteristics may not be capturing a causal effect.
+
+The models generated for this project should not be used to make decisions regarding individual sentencing or rehabilitation, or as a basis for detention.
+
+
+### Continue Monitoring Juvenile Justice Outcomes
+
+Increases in residential placements between 2021 and 2023 underscore the importance of ongoing assessments in the juvenile justice field.
+
+Improvements in any system are typically temporary. Regular review and assessment allow researchers to identify new trends, and determine the ongoing effectiveness of current systems and practices.
+
+
+## Limitations and Ethical Considerations
+
+There are limitations of this analysis to consider.
+
+First, the analysis is at the jurisdiction level. Findings can’t be interpreted to have individual youth in mind.
+
+Second, the databases of national arrests and placements use different data. Most youth arrest files do not include information on placement so the databases do not represent individual youth’s experience with the justice system.
+
+Third, variables from the American Community Survey use five year estimates. Often years of estimate overlap with other years of reporting. Values for household income do not account for inflation, which limits analysis of what those amounts can actually purchase.
+
+Fourth, difference across the country and through the years in how offense data is recorded, and how juvenile age of the offender is defined, further limit any true comparisons.
+
+Fifth, small temporal datasets were used to evaluate supervised learning models, so the limited number of high-placement jurisdictions make performance metrics for predicting low-placement jurisdictions particularly unstable.
+
+Finally, predictive models that do not use race or ethnicity can still contain racial and ethnic bias. Bias can often be imputed from other social and geographical variables in the model.
+
+These limitations make clear the need for honesty and transparency in the use of data in the field of juvenile justice.
+
+
+## Conclusion
+
+The landscape of juvenile justice in the United States has shifted drastically over several decades. On average, juvenile arrest rates and the average rate of residential placement across jurisdictions have been on the decline for years.
+
+These declines, however, do not resolve the disparity in the distribution of resources within the juvenile justice system.
+
+The analysis identified factors related to socioeconomic and demographic characteristics that were related to residential placement. Unsupervised learning yielded the various profiles that describe the different jurisdictions in this analysis, while supervised learning identified variables that were both helpful and unhelpful in predicting juvenile placement outcomes.
+
+While broad categories of placement can be classified fairly accurately with several models, the continuous predictors failed to classify more recent years correctly. This shows that the factors used in previous years to predict placements may not be relevant in predicting the future placements of youth.
+
+Arrests, placement rates and other predictive indicators should not be the sole focus in improving juvenile justice. Juvenile justice in the United States is closely linked to young people who represent communities, families and opportunities available to them.
+
+Data science has some value to the understanding of juvenile justice, but it is of more benefit in conducting the transparent research that should inform policy decisions designed to improve the circumstances in which youth find themselves.
+
+
+## References
+
+::: {#refs}
+:::
