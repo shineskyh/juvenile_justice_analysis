@@ -188,7 +188,7 @@ The entries below describe the key stages of the project’s development. They h
 
 ### Phase 8: Final Revisions and Submission Preparation
 
-* [ ] Finish writing LLM usage documentation.
+* [x] Finish writing LLM usage documentation.
 * [ ] Check website links and navigation.
 * [ ] Verify that visualizations appear.
 * [ ] Check that GitHub repository is complete.
