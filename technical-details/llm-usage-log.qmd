@@ -1,21 +1,55 @@
 ---
 title: "LLM usage log"
+toc: true
+toc-depth: 2
 ---
 
-This page can serve as a "catch-all" for LLM use cases that don’t involve content creation, such as reformatting your own ideas, commenting code that you wrote, or proofreading text, PDF summarization.
 
-LLM tools were used in the following way for the tasks below
+## Overview
 
-## Brainstorming
+Generative AI, in the form of OpenAI’s ChatGPT, was used as an extra resource to develop this project. This resource was used primarily to assist in troubleshooting and debugging code, developing more efficient data analysis steps, and in writing some of the documentation.
 
-* To create the initial idea, LLM tools were used to brainstorm ideas and provide feedback and refine the project plan.
 
-## Writing: 
+# Brainstorming 
 
-* Reformating text from bulleted lists into proses 
-* Proofreading
-* Text summarization for literature review 
+* Generating some research questions at the intersection of juvenile justice and data science.
+* Critiquing initial research questions and project goals.
+* Defining project scope in relation to available data.
+* Brainstorming potential ways of doing exploratory data analysis, unsupervised and supervised machine learning on this project.
 
-## Code: 
 
-* Code commenting and explanatory documentation 
+## Writing
+
+* Correcting errors in grammar, spelling, and sentence structure.
+* Turning bulleted lists into paragraphs.
+* Assisting with the writing of summaries of academic literature.
+* Organizing technical documentation to be easier to follow.
+* Assisting with writing and refining the results section of statistics and machine learning reports.
+* Assisting with the structure and writing of the final report, landing page, and general project documentation.
+* Standardizing terms and formats throughout the website.
+
+
+## Code and Debugging
+
+In this project generative AI was mainly used to help find errors and fix bugs in Python, and resolve various technical difficulties we ran into with the processes of data collection, cleaning, analyzing, as well as building the website. It was also used to optimize our code.
+
+
+## Responsible Use of Generative AI
+
+AI suggestions were assessed in regards to the project’s objectives, existing data and observations. Analytical results and numbers in this project were found using analytical workflows, not the output of a LLM.
+
+Generative AI output can contain errors in both content and the methods suggested, and output of such models can also contain code that does not execute. Therefore, the outputs of generative AI models require thorough, manual verification of the code, data and other reference materials.
+
+I am solely responsible for the research methodologies employed, results and interpretation thereof in the final project.
+
+
+## AI Tool Used
+
+| Tool | Developer | Purpose |
+|---|---|---|
+| ChatGPT | OpenAI | Debugging, technical troubleshooting, coding assistance, and brainstorming|
+
+
+## Reflection
+
+Generative AI became particularly useful when navigating difficult situations with technical issues pertaining to Python libraries, machine learning and Quarto websites on government datasets. This project further emphasized critically analyzing responses provided by AI as opposed to accepting any feedback offered by AI. Generative AI was used in this research as an additional source to obtain ideas. However, the project was created using available government data, reproducible analytic procedures, and the results from different statistical and machine learning models.
